@@ -1109,7 +1109,7 @@ addEventListener('keydown',e=>{const k=e.key;
  if(paused){if(k==='Escape'&&!e.repeat)resume();return}
  if((k==='u'||k==='U')&&!e.repeat){SET.bunny=!SET.bunny;applySet();saveSet();if(state!=='boot')toast(SET.bunny?'토끼 외계인':'원래 외계인',null,1500);return}
  if((k==='p'||k==='P')&&!e.repeat){getLight();return}
- if((k==='k'||k==='K')&&!e.repeat&&state!=='boot'){PRO.allSkins=!PRO.allSkins;if(!isUn(PRO.shape)){PRO.shape=0;applyShape(0)}savePro();updShelf();toast(PRO.allSkins?'모든 물병 열림':'모든 물병 다시 잠김',PRO.allSkins?'바닥 진열대에서 아무 물병이나 고르세요 · K로 되돌리기':'칭호로 얻은 물병만 남았어요',2400);return}
+ if((k==='k'||k==='K')&&!e.repeat&&state!=='boot'){PRO.allSkins=!PRO.allSkins;if(!isUn(PRO.shape)){PRO.shape=0;applyShape(0)}savePro();updShelf();toast(PRO.allSkins?'모든 물병 열림':'모든 물병 다시 잠김',PRO.allSkins?'게임 중 물병 아이콘에서 아무 물병이나 고르세요 · K로 되돌리기':'얻은 물병만 남았어요',2400);return}
  if(state==='play'&&k==='Escape'&&!e.repeat){pause();return}
  if(['ArrowUp','ArrowDown',' '].includes(k))e.preventDefault();
  if(k==='9'&&!e.repeat){cheat();return}
@@ -1272,7 +1272,7 @@ decorTick.push(WG);
   ['n','유리 조각','물병이 깨질 때마다 유리 조각 1~5개(랜덤) — 오른쪽 위에 쌓이는 화폐'],
   ['n','물병 뽑기','물병 아이콘 안에서 — 조각 100개로 한 번, 900개로 10번 · 일반·희귀·영웅·전설·신화 — 전설 물병은 세울 때마다 +3병, 신화 물병은 +10병'],
   ['n','오파님','보락스 다음 단계 — 유리 조각 5,000개로 해금하는 바퀴 속의 바퀴, 눈과 여섯 날개의 존재 (물병 7,000개)'],
-  ['u','0키','바로 마지막 단계로 (치트) · 9키와 0키는 이름이 「어드민」일 때만'],
+  ['u','0키','바로 마지막 단계로 (치트) · 9키·0키·K키(모든 물병)는 이름이 「어드민」일 때만'],
   ['u','계정 초기화','랭킹 화면 아래에 — 두 번 누르면 모든 기록을 지우고 처음부터'],
   ['n','물병 고르기','게임 중 오른쪽 아래 물병 아이콘 — 모든 물병을 병 모양 그대로 한 화면에 모아 보고 눌러서 고른다'],
   ['n','행성 도감','행성 아이콘 — 클리어한 행성을 모아 보고, 누르면 크게 본다'],
@@ -1472,7 +1472,8 @@ document.getElementById('gbtn').addEventListener('click',()=>{const card=documen
  card.querySelector('.t span').textContent=PRO.bought?BUY.name:'???';card.append(b)});
 // 0: jump straight to the last stage (cheat)
 const ADMIN=()=>{try{return localStorage.getItem('upright-nick')==='어드민'}catch(e){return false}};
-addEventListener('keydown',e=>{if((e.key==='9'||e.key==='0')&&!ADMIN()){e.stopImmediatePropagation()}},true);
+addEventListener('keydown',e=>{if((e.key==='9'||e.key==='0'||e.code==='KeyK'||e.key==='k'||e.key==='K')&&!ADMIN()){e.stopImmediatePropagation()}},true);
+if(PRO.allSkins&&!ADMIN()){PRO.allSkins=false;savePro();if(!isUn(PRO.shape)){PRO.shape=0;savePro();applyShape(0)}}
 addEventListener('keydown',e=>{if(e.key!=='0'||e.repeat||anyOv()||paused||busy||!ADMIN())return;const L=PRO.bought?PL.length-1:VORI;
  if(state==='title')startGame('story');if(!['play','over','ending'].includes(state))return;cheated=true;startChapter(L);setTimeout(()=>toast('치트 — '+PL[L].name,'바로 마지막 단계',2000),900)});
 decorTick.push(upd);
