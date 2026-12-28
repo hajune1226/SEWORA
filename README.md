@@ -11,4 +11,3 @@
 
 ## 크레딧
 - three.js r128 (MIT)
-- 손 모델: [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) generic-hand (MIT, © 2019 Amazon)
