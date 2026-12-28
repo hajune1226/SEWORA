@@ -1582,7 +1582,7 @@ function close(fade=true){onEnter=null;PRO.named=true;savePro();
  fadeEl.style.pointerEvents='auto';fadeEl.style.opacity='1';setTimeout(()=>{done();setTimeout(()=>{fadeEl.style.opacity='0';fadeEl.style.pointerEvents='none'},250)},420)}
 async function run(){al.style.display='';al.classList.add('on');document.body.classList.add('intro');G.mode='close';await new Promise(r=>setTimeout(r,1900));
  await say('이름이 무엇인가요?');const name=await ask();
- if(name.replace(/\s/g,'')==='에센'){setNick('에센');{const si=PL.findIndex(p=>p.name==='태양');if(PRO.clr<si+1){PRO.clr=si+1;savePro()}}
+ if(name.replace(/\s/g,'')==='에센'){setNick('에센');
   await say('에센… 목성까지 깨셨나요?');const yes=await choices([['예',1],['아니요',0]]);
   if(yes){await say('역시! 목성으로 바로 모실게요.');await new Promise(r=>setTimeout(r,900));return go(PL.findIndex(p=>p.name==='목성'))}
   await say('그럼 어디까지 깨셨나요?');const w=await choices([['아직',0],['지구',1],['화성',2],['태양 이상',9]]);
