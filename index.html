@@ -770,7 +770,7 @@ function updAura(dt){for(let i=0;i<PN;i++){const p=PP[i];if(p.life<=0)continue;p
  pPos[i*3]=p.x;pPos[i*3+1]=p.y;pPos[i*3+2]=p.z;pCol[i*3]=tc.r*f;pCol[i*3+1]=tc.g*f;pCol[i*3+2]=tc.b*f}
  pGeo.attributes.position.needsUpdate=true;pGeo.attributes.color.needsUpdate=true}
 const shards=[],shardG=new THREE.TetrahedronGeometry(1,0);
-function shatter(x,y,th){if(typeof gainShards==='function')gainShards(26,x,y);const glassy=!['plastic','squeak'].includes(SNDS[PRO.shape]);const gm=CB.glassM.clone();gm.opacity=Math.min(.85,CB.glassM.opacity+.35);gm.depthWrite=true;const lm=std(labelCols[(n+1)%7].getHex(),{transparent:true});
+function shatter(x,y,th){if(typeof gainShards==='function')gainShards(1+Math.floor(Math.random()*5),x,y);const glassy=!['plastic','squeak'].includes(SNDS[PRO.shape]);const gm=CB.glassM.clone();gm.opacity=Math.min(.85,CB.glassM.opacity+.35);gm.depthWrite=true;const lm=std(labelCols[(n+1)%7].getHex(),{transparent:true});
  for(let i=0;i<26;i++){const m=new THREE.Mesh(shardG,i%5===0?lm:gm),s=.04+Math.random()*.07;m.scale.set(s,s*(.6+Math.random()*1.6),s*.5);
   const a=Math.random()*6.283,sp=1.2+Math.random()*2.6,yy=(Math.random()-.5)*.9;m.position.set(x-Math.sin(th)*yy,y+Math.cos(th)*yy,(Math.random()-.5)*.2);m.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);scene.add(m);
   shards.push({m,vx:Math.cos(a)*sp,vy:1+Math.random()*3,vz:Math.sin(a)*sp*.7,w:new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(18),t:0,mats:[gm,lm]})}
@@ -1269,8 +1269,8 @@ decorTick.push(WG);
   ['n','우주 배경','우주 구간에 은하와 성운'],
   ['n','연속 물 채우기','위쪽 물병 3개와 하나로 통일 — 비어 있는 물병에 성공할 때마다 물이 1/10씩 차오르고, 10번 연속이면 그 물병이 가득 차서 다시 올라온다 (최종 행성 보락스에서는 적용되지 않음)'],
   ['n','첫 만남','외계인이 화면 앞으로 다가와 이름을 묻고, 대답에 따라 대화가 이어진다'],
-  ['n','유리 조각','물병이 깨질 때마다 유리 조각 26개 — 오른쪽 위에 쌓이는 화폐'],
-  ['n','물병 뽑기','물병 아이콘 안에서 — 조각 300개로 한 번, 2,700개로 10번 · 일반·희귀·영웅·전설·신화 — 전설 물병은 세울 때마다 +3병, 신화 물병은 +10병'],
+  ['n','유리 조각','물병이 깨질 때마다 유리 조각 1~5개(랜덤) — 오른쪽 위에 쌓이는 화폐'],
+  ['n','물병 뽑기','물병 아이콘 안에서 — 조각 100개로 한 번, 900개로 10번 · 일반·희귀·영웅·전설·신화 — 전설 물병은 세울 때마다 +3병, 신화 물병은 +10병'],
   ['n','오파님','보락스 다음 단계 — 유리 조각 5,000개로 해금하는 바퀴 속의 바퀴, 눈과 여섯 날개의 존재 (물병 7,000개)'],
   ['u','0키','바로 마지막 단계로 (치트) · 9키와 0키는 이름이 「어드민」일 때만'],
   ['u','계정 초기화','랭킹 화면 아래에 — 두 번 누르면 모든 기록을 지우고 처음부터'],
@@ -1416,8 +1416,8 @@ function luApply(){const now=performance.now()/1000,dt=Math.min(.05,luLast?now-l
 ;(function(){
 SHAPES.forEach((o,i)=>{if(SNDS[i]===undefined)SNDS[i]=o.gc==='M'||o.gc==='L'?'magic':o.gc==='E'?'crystal':'glass'});
 if(PRO.sh===undefined)PRO.sh=0;if(!PRO.own)PRO.own=[];
-const RAR={C:['일반','#cfd6e6',52,60],R:['희귀','#5ab8ff',28,120],E:['영웅','#c77dff',14,260],L:['전설','#ffb347',5,800],M:['신화','#ff5a8a',1,2600]};
-const COST=300,BUY=PL.find(p=>p.buy),BUYI=PL.indexOf(BUY),VORI=PL.findIndex(p=>p.name==='보락스');
+const RAR={C:['일반','#cfd6e6',52,20],R:['희귀','#5ab8ff',28,40],E:['영웅','#c77dff',14,85],L:['전설','#ffb347',5,270],M:['신화','#ff5a8a',1,870]};
+const COST=100,BUY=PL.find(p=>p.buy),BUYI=PL.indexOf(BUY),VORI=PL.findIndex(p=>p.name==='보락스');
 const ICON_S='<svg viewBox="0 0 24 24"><path d="M12 2l5 7-3 13-8-9z" fill="#bff0ff" opacity=".9"/><path d="M12 2l-6 11 8 9" fill="#6fc8ff" opacity=".85"/><path d="M12 2l5 7-5 2z" fill="#fff" opacity=".9"/></svg>';
 const ICON_G='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M5 10a7 7 0 0 1 14 0v2H5z" fill="rgba(160,220,255,.25)"/><circle cx="9" cy="8" r="1.6" fill="#ff8aa8" stroke="none"/><circle cx="14.5" cy="7.2" r="1.4" fill="#ffd27a" stroke="none"/><circle cx="12" cy="10.2" r="1.3" fill="#7ff0c8" stroke="none"/><rect x="4" y="12" width="16" height="9" rx="2" fill="#3a2a6a"/><circle cx="12" cy="16.5" r="2" fill="#ffd27a" stroke="none"/></svg>';
 const st=document.createElement('style');st.textContent=`
