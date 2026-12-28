@@ -1274,7 +1274,7 @@ decorTick.push(WG);
   ['n','물병 뽑기','물병 아이콘 안에서 — 조각 300개로 한 번, 2,700개로 10번 · 일반·희귀·영웅·전설·신화 — 전설 물병은 세울 때마다 +3병, 신화 물병은 +10병'],
   ['n','오파님','보락스 다음 단계 — 유리 조각 5,000개로 해금하는 바퀴 속의 바퀴, 눈과 여섯 날개의 존재 (물병 7,000개)'],
   ['u','0키','바로 마지막 단계로 (치트)'],
-  ['n','물병 고르기','오른쪽 아래 물병 아이콘 — 모든 물병을 병 모양 그대로 한 화면에 모아 보고 눌러서 고른다'],
+  ['n','물병 고르기','게임 중 오른쪽 아래 물병 아이콘 — 모든 물병을 병 모양 그대로 한 화면에 모아 보고 눌러서 고른다'],
   ['n','행성 도감','행성 아이콘 — 클리어한 행성을 모아 보고, 누르면 크게 본다'],
   ['u','물병 얻는 조건','연속 세우기 위주에서 누적 병 수 · 스테이지 클리어 · 뚜껑 착지로 다양화, 연속 50번이면 1개, 70번이면 2개'],
   ['n','위 보기','눈 아이콘을 누르면 카메라가 올려다보며 지금 목표 행성 전체를 보여준다 · 보락스와 오파님의 눈은 마우스를 따라온다'],
@@ -1387,7 +1387,7 @@ function fillPlanets(){const g=document.getElementById('ggrid');let cl=0;
  gov.querySelector('.hd span').textContent=cl+' / '+PL.length;
  g.querySelectorAll('.gc:not(.lock)').forEach(c=>c.addEventListener('click',()=>{const i=+c.dataset.i,p=PL[i];gbig.querySelector('img').src=snapCache[i];gbig.querySelector('div').innerHTML=p.name+'<small>물병 '+p.N.toLocaleString()+'개 · 클리어</small>';openOv(gbig)}))}
 document.getElementById('gbtn').addEventListener('click',()=>{fillPlanets();openOv(gov)});
-decorTick.push(()=>{const show=['title','play','over'].includes(state)&&(!paused||ovPaused)&&!document.body.classList.contains('paused');ibar.classList.toggle('off',!show)});
+decorTick.push(()=>{const show=state==='play'&&(!paused||ovPaused)&&!document.body.classList.contains('paused');ibar.classList.toggle('off',!show)});
 /* look-up view: a button swings the camera up to the current target body, framing it whole; Vorax's eye tracks the pointer */
 function lookUp(){return 0}
 const LU={on:false,t:0,mx:0,my:0},luTmp=new THREE.Vector3(),luDir=new THREE.Vector3(),luHome=new THREE.Vector3();let luMoved=null;
@@ -1548,7 +1548,7 @@ async function run(){al.classList.add('on');document.body.classList.add('intro')
  const lines=[[name+'! 반가워요. 저는 이 행성 주민이에요.','물병을 하늘 끝까지 쌓아 줄 사람을 기다리고 있었어요.'],
   ['Space나 클릭을 꾹 눌렀다 놓으면 물병을 던져요.','한 바퀴 돌아 바닥으로 서면 1병, 뚜껑으로 서면 +3병, 아주 정확한 두 바퀴는 한 번에 10병!'],
   ['연속으로 세울수록 더 많이 쌓여요.','10번 연속이면 위쪽의 빈 물병이 가득 차서 다시 살아나요.'],
-  ['물병이 깨지면 유리 조각을 모을 수 있어요.','오른쪽 아래 물병 아이콘에서 새 물병을 뽑고 고를 수 있어요. 전설·신화 물병은 세울 때마다 병이 더 쌓여요.'],
+  ['물병이 깨지면 유리 조각을 모을 수 있어요.','게임 중 오른쪽 아래 물병 아이콘에서 새 물병을 뽑고 고를 수 있어요. 전설·신화 물병은 세울 때마다 병이 더 쌓여요.'],
   ['눈 아이콘을 누르면 하늘의 목표 행성을 올려다볼 수 있어요.','건물 → 지구 → … → 보락스, 그리고 그 너머까지. 행운을 빌어요!']];
  for(const [a,b] of lines){await say(a,b);await choices([[NEXT,1]])}
  close()}
