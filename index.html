@@ -1273,7 +1273,8 @@ decorTick.push(WG);
   ['n','유리 조각','물병이 깨질 때마다 유리 조각 26개 — 오른쪽 위에 쌓이는 화폐'],
   ['n','물병 뽑기','물병 아이콘 안에서 — 조각 300개로 한 번, 2,700개로 10번 · 일반·희귀·영웅·전설·신화 — 전설 물병은 세울 때마다 +3병, 신화 물병은 +10병'],
   ['n','오파님','보락스 다음 단계 — 유리 조각 5,000개로 해금하는 바퀴 속의 바퀴, 눈과 여섯 날개의 존재 (물병 7,000개)'],
-  ['u','0키','바로 마지막 단계로 (치트)'],
+  ['u','0키','바로 마지막 단계로 (치트) · 9키와 0키는 이름이 「어드민」일 때만'],
+  ['u','계정 초기화','모드 선택의 랭킹 자리에 — 두 번 누르면 모든 기록을 지우고 처음부터'],
   ['n','물병 고르기','게임 중 오른쪽 아래 물병 아이콘 — 모든 물병을 병 모양 그대로 한 화면에 모아 보고 눌러서 고른다'],
   ['n','행성 도감','행성 아이콘 — 클리어한 행성을 모아 보고, 누르면 크게 본다'],
   ['u','물병 얻는 조건','연속 세우기 위주에서 누적 병 수 · 스테이지 클리어 · 뚜껑 착지로 다양화, 연속 50번이면 1개, 70번이면 2개'],
@@ -1291,7 +1292,6 @@ function updDecor(dt){skyG.position.copy(camera.position);for(const f of decorTi
 buildSpace()
 /* ---------- collection & gallery: icon buttons, bottle picker, cleared-planet viewer, achievable unlocks ---------- */
 ;['tot','caps','maxSt','clr'].forEach(k=>{if(PRO[k]===undefined)PRO[k]=0});
-if(PRO.light&&PRO.clr<6)PRO.clr=6; // finished the old ending (sun) before this update
 shelf.forEach(g=>g.visible=false);selRing.visible=false;shelfMeshes.length=0;
 {const h=document.querySelector('#title .go2');if(h)h.textContent='';}
 const unlockedSet=()=>SHAPES.map((_,i)=>isUn(i));
@@ -1472,7 +1472,9 @@ document.getElementById('gbtn').addEventListener('click',()=>{const card=documen
  else{b.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg>';b.disabled=!ready;b.title=ready?'':'보락스 클리어 후 도전';b.addEventListener('click',e=>{e.stopPropagation();if(ready)playStage(BUYI)})}
  card.querySelector('.t span').textContent=PRO.bought?BUY.name:'???';card.append(b)});
 // 0: jump straight to the last stage (cheat)
-addEventListener('keydown',e=>{if(e.key!=='0'||e.repeat||anyOv()||paused||busy)return;const L=PRO.bought?PL.length-1:VORI;
+const ADMIN=()=>{try{return localStorage.getItem('upright-nick')==='어드민'}catch(e){return false}};
+addEventListener('keydown',e=>{if((e.key==='9'||e.key==='0')&&!ADMIN()){e.stopImmediatePropagation()}},true);
+addEventListener('keydown',e=>{if(e.key!=='0'||e.repeat||anyOv()||paused||busy||!ADMIN())return;const L=PRO.bought?PL.length-1:VORI;
  if(state==='title')startGame('story');if(!['play','over','ending'].includes(state))return;cheated=true;startChapter(L);setTimeout(()=>toast('치트 — '+PL[L].name,'바로 마지막 단계',2000),900)});
 decorTick.push(upd);
 })();
@@ -1537,7 +1539,7 @@ const go=c=>{close();setTimeout(()=>{if(state==='title')startGame('story');cheat
 function close(){al.classList.remove('on','side','mad');document.body.classList.remove('intro');G.mode='off';onEnter=null;PRO.named=true;savePro()}
 async function run(){al.classList.add('on');document.body.classList.add('intro');G.mode='close';await new Promise(r=>setTimeout(r,1900));
  await say('이름이 무엇인가요?');const name=await ask();
- if(name.replace(/\s/g,'')==='에센'){setNick('에센');
+ if(name.replace(/\s/g,'')==='에센'){setNick('에센');{const si=PL.findIndex(p=>p.name==='태양');if(PRO.clr<si+1){PRO.clr=si+1;savePro()}}
   await say('에센… 목성까지 깨셨나요?');const yes=await choices([['예',1],['아니요',0]]);
   if(yes){await say('역시! 목성으로 바로 모실게요.');await new Promise(r=>setTimeout(r,900));return go(PL.findIndex(p=>p.name==='목성'))}
   await say('그럼 어디까지 깨셨나요?');const w=await choices([['아직',0],['지구',1],['화성',2],['태양 이상',9]]);
@@ -1556,6 +1558,13 @@ let started=false;decorTick.push(()=>{if(!started&&state==='title'&&!PRO.named&&
 window.__intro=()=>{PRO.named=false;started=false};
 })();
 ;decorTick.push(()=>{const k=document.getElementById('skip');if(k)k.style.visibility=state==='ending'?'':'hidden'});
+
+/* ---- mode select: account reset replaces ranking ---- */
+;(function(){const rb=document.querySelector('#modes [data-m="rank"]');if(!rb)return;const b=document.createElement('button');b.id='resetb';b.innerHTML='<b>계정 초기화</b><span>처음부터 다시</span>';rb.replaceWith(b);let arm=0,to=null;
+ ['pointerdown','mousedown','touchstart'].forEach(t=>b.addEventListener(t,e=>e.stopPropagation()));
+ b.addEventListener('click',e=>{e.stopPropagation();if(!arm){arm=1;b.querySelector('b').textContent='정말 초기화?';b.querySelector('span').textContent='한 번 더 누르면 모든 기록이 지워져요';b.classList.add('warn');clearTimeout(to);to=setTimeout(()=>{arm=0;b.querySelector('b').textContent='계정 초기화';b.querySelector('span').textContent='처음부터 다시';b.classList.remove('warn')},3500);return}
+  try{Object.keys(localStorage).filter(k=>k.startsWith('upright')).forEach(k=>localStorage.removeItem(k));Storage.prototype.setItem=function(){}}catch(err){}location.reload()});
+ const st=document.createElement('style');st.textContent='#resetb.warn{border-color:#ff6a8a!important;box-shadow:0 0 0 1px #ff6a8a inset,0 0 18px rgba(255,106,138,.3)}#resetb.warn b{color:#ff9ab0}';document.head.append(st)})();
 
 applySet();setCount(1);hudUpd();requestAnimationFrame(frame);
 }
