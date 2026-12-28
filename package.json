@@ -1,0 +1,16 @@
+{
+  "name": "sewora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SEWORA 세워라 — 3D 물병 세우기 웹게임",
+  "scripts": {
+    "build": "echo ok",
+    "start": "serve -s . -l ${PORT:-3000}"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
