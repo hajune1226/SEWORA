@@ -1573,9 +1573,14 @@ function ask(){ctl.innerHTML='';const inp=document.createElement('input');inp.ma
  return new Promise(res=>{const go=()=>{const v=inp.value.trim();if(!v){inp.focus();return}res(v)};ok.onclick=go;onEnter=go})}
 addEventListener('keydown',e=>{if(!al.classList.contains('on'))return;e.stopImmediatePropagation();if(e.key==='Enter'&&!e.isComposing){e.preventDefault();onEnter&&onEnter()}},true);
 const setNick=v=>{try{localStorage.setItem('upright-nick',v)}catch(e){}};
-const go=c=>{close();setTimeout(()=>{if(state==='title')startGame('story');cheated=true;startChapter(c)},450)};
-function close(){al.classList.remove('on','side','mad');document.body.classList.remove('intro');G.mode='off';onEnter=null;PRO.named=true;savePro()}
-async function run(){al.classList.add('on');document.body.classList.add('intro');G.mode='close';await new Promise(r=>setTimeout(r,1900));
+const go=c=>{close(false);if(state==='title')startGame('story');let tries=0;const t=setInterval(()=>{if(!busy||++tries>60){clearInterval(t);cheated=true;startChapter(c)}},60)};
+const fadeEl=document.createElement('div');fadeEl.style.cssText='position:fixed;inset:0;z-index:80;background:#05020c;opacity:0;pointer-events:none;transition:opacity .4s ease';document.body.append(fadeEl);
+function hideGuide(){G.mode='off';G.k=0;guide.visible=false;gLight.intensity=0;guide.userData.gp=null}
+function close(fade=true){onEnter=null;PRO.named=true;savePro();
+ const done=()=>{al.style.display='none';al.classList.remove('on','side','mad');document.body.classList.remove('intro');hideGuide()};
+ if(!fade){done();return}
+ fadeEl.style.pointerEvents='auto';fadeEl.style.opacity='1';setTimeout(()=>{done();setTimeout(()=>{fadeEl.style.opacity='0';fadeEl.style.pointerEvents='none'},250)},420)}
+async function run(){al.style.display='';al.classList.add('on');document.body.classList.add('intro');G.mode='close';await new Promise(r=>setTimeout(r,1900));
  await say('이름이 무엇인가요?');const name=await ask();
  if(name.replace(/\s/g,'')==='에센'){setNick('에센');{const si=PL.findIndex(p=>p.name==='태양');if(PRO.clr<si+1){PRO.clr=si+1;savePro()}}
   await say('에센… 목성까지 깨셨나요?');const yes=await choices([['예',1],['아니요',0]]);
