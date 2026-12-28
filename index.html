@@ -1237,8 +1237,7 @@ function buildSpace(){
 const WG=(()=>{const st=document.createElement('style');st.textContent=`
 #lives i.x{opacity:1;transform:scale(.88);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32)}
 #lives i em{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-#lives i s{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#bff0ff,#4aa8f0);transition:height .55s cubic-bezier(.3,1.4,.5,1);text-decoration:none}
-#lives i s::before{content:"";position:absolute;left:-60%;top:-3px;width:220%;height:7px;border-radius:42%;background:#d8f7ff;animation:lwv 1.6s linear infinite}
+#lives i s{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#bff0ff,#4aa8f0);text-decoration:none}
 #lives i.x s{box-shadow:0 0 10px rgba(127,211,255,.55)}#lives i:not(.x) em{display:none}
 #lives i.sl{animation:lsl .45s ease-out}#lives i.up{animation:lup .9s cubic-bezier(.2,1.5,.4,1)}
 @keyframes lwv{to{transform:translateX(12px) rotate(360deg)}}
@@ -1251,7 +1250,7 @@ const WG=(()=>{const st=document.createElement('style');st.textContent=`
   if(n!==prevN){if(n>prevN){const h=document.getElementById('hn');h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump')}prevN=n}
   if(streak!==prev){const up=streak>prev;prev=streak;
    if(up&&!fin&&lives<3&&lives>0){const slot=L[lives];
-    if(streak%10===0){lives++;hudUpd();kick(slot,'up');toast('물병 하나 더','10번 연속 — 물병이 가득 찼다',1800)}else kick(slot,'sl')}}
+    if(streak%10===0){lives++;hudUpd();kick(slot,'up');toast('물병 하나 더','10번 연속 — 물병이 가득 찼다',1800)}}}
   const f=fin||lives>=3?0:(streak%10)/10;L.forEach((e,i)=>{e.firstChild.firstChild.style.height=(i===lives?f*100:0)+'%'})}})();
 decorTick.push(WG);
 /* ---- update log ---- */
@@ -1279,7 +1278,7 @@ decorTick.push(WG);
   ['n','행성 도감','행성 아이콘 — 클리어한 행성을 모아 보고, 누르면 크게 본다'],
   ['u','물병 얻는 조건','연속 세우기 위주에서 누적 병 수 · 스테이지 클리어 · 뚜껑 착지로 다양화, 연속 50번이면 1개, 70번이면 2개'],
   ['n','위 보기','눈 아이콘을 누르면 카메라가 올려다보며 지금 목표 행성 전체를 보여준다 · 보락스와 오파님의 눈은 마우스를 따라온다'],
-  ['u','UI 연출 개선','물병 수가 늘 때 숫자 튕김, 물병 아이콘 물결·출렁임, 다시 올라올 때 튀어 오르며 빛 번짐'],
+  ['u','UI 연출 개선','물병 수가 늘 때 숫자 튕김, 물병이 다시 올라올 때 튀어 오르며 빛 번짐'],
   ['u','바닥 미니멀','바닥의 돌과 크리스털을 걷어내고 행성 표면만 남김'],
   ['u','다듬기','지구 단계부터 건물이 사라짐 · "다음 행성으로" 버튼의 조사 오류 수정']];
  const ul=document.createElement('div');ul.id='ul';ul.innerHTML=`<div class="p"><h3>UPDATE LOG</h3><div class="v">2026. 12. 28 업데이트</div><ol>${LOG.map(([k,t,d])=>`<li><b class="${k}">${k==='n'?'NEW':'UPGRADE'}</b><span>${t}<small>${d}</small></span></li>`).join('')}</ol><button class="x">닫기</button></div>`;
