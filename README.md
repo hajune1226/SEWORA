@@ -11,4 +11,4 @@
 
 ## 크레딧
 - three.js r128 (MIT)
-- 3D 모델: [Kenney Space Kit](https://kenney.nl/assets/space-kit) (CC0)
+- 손 모델: [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles) generic-hand (MIT, © 2019 Amazon)
