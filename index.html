@@ -1555,6 +1555,7 @@ async function run(){al.classList.add('on');document.body.classList.add('intro')
 let started=false;decorTick.push(()=>{if(!started&&state==='title'&&!PRO.named&&!anyOv()){started=true;setTimeout(run,700)}});
 window.__intro=()=>{PRO.named=false;started=false};
 })();
+;decorTick.push(()=>{const k=document.getElementById('skip');if(k)k.style.visibility=state==='ending'?'':'hidden'});
 
 applySet();setCount(1);hudUpd();requestAnimationFrame(frame);
 }
