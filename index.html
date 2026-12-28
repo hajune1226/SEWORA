@@ -511,11 +511,38 @@ const SHAPES=[{name:'기본 물병'},{name:'슬림 물병',r:.22,nr:.09},{name:'
  {name:'네온 병',ft:0,seg:12,glass:0x39ffe0,op:.45,emi:0x0a7a6a},{name:'크롬 병',ft:1,seg:10,glass:0xdfe6ee,op:.85,metal:1},{name:'모래시계 병',ft:2,waist:.5,glass:0xffe0a8,op:.45,water:0xe8c27a},
  {name:'오로라 병',ft:3,round:1,r:.3,sh:.44,glass:0x7affc8,op:.5,emi:0x2050a0,water:0xff7ae0},{name:'블랙홀 병',ft:4,glass:0x120a24,op:.85,metal:.9,emi:0x3a1a80,water:0x9a6aff},
  {name:'양면 캡슐병',free:1,sym:1,glass:0xe6f6ff},{name:'빛의 병',lt:1,round:1,r:.3,sh:.5,glass:0xfff3c8,op:.62,metal:.4,emi:0xffb830,water:0xfff6b0}];
-SHAPES.push({name:'비눗방울 병',gc:'C',round:1,r:.29,sh:.42,glass:0xe8f7ff,op:.2,water:0xbfe8ff},{name:'민트 병',gc:'C',nr:.12,glass:0xa8ffe0,op:.4,water:0x5fe0b0},{name:'체리 병',gc:'C',r:.26,sh:.62,glass:0xff8a9a,op:.45,water:0xff3a5a},
- {name:'얼음 병',gc:'R',seg:6,glass:0xdff6ff,op:.25,metal:.5,water:0xaee8ff},{name:'꿀단지 병',gc:'R',round:1,r:.31,sh:.5,nr:.15,glass:0xffc84a,op:.55,water:0xe89a1a},
- {name:'심해 병',gc:'E',waist:.72,glass:0x0a2a5a,op:.7,emi:0x002a4a,water:0x2affd0},{name:'번개 병',gc:'E',seg:5,ridge:1,glass:0xfff27a,op:.5,emi:0x4a4a00,water:0x9ad8ff},
- {name:'불사조 병',gc:'L',bb:3,round:1,r:.3,sh:.48,glass:0xff7a2a,op:.65,metal:.6,emi:0x7a2000,water:0xffd060},{name:'용의 비늘 병',gc:'L',bb:3,seg:9,ridge:1,glass:0x2a8a5a,op:.7,metal:.8,emi:0x0a3a1a,water:0xc0ff70},
- {name:'창세의 병',gc:'M',bb:10,round:1,r:.31,sh:.44,glass:0xffffff,op:.75,metal:.95,emi:0x8a6a20,water:0xfff8e0});
+SHAPES.push(
+ {name:'비눗방울 병',gc:'C',round:1,r:.29,sh:.42,glass:0xe8f7ff,op:.2,water:0xbfe8ff},
+ {name:'민트 병',gc:'C',nr:.12,glass:0xa8ffe0,op:.4,water:0x5fe0b0},
+ {name:'체리 병',gc:'C',r:.26,sh:.62,glass:0xff8a9a,op:.45,water:0xff3a5a},
+ {name:'얼음 병',gc:'R',seg:6,glass:0xdff6ff,op:.25,metal:.5,water:0xaee8ff},
+ {name:'꿀단지 병',gc:'R',round:1,r:.31,sh:.5,nr:.15,glass:0xffc84a,op:.55,water:0xe89a1a},
+ {name:'심해 병',gc:'E',bb:2,waist:.72,glass:0x0a2a5a,op:.7,emi:0x002a4a,water:0x2affd0},
+ {name:'번개 병',gc:'E',bb:2,seg:5,ridge:1,glass:0xfff27a,op:.5,emi:0x4a4a00,water:0x9ad8ff},
+ {name:'불사조 병',gc:'L',bb:3,round:1,r:.3,sh:.48,glass:0xff7a2a,op:.65,metal:.6,emi:0x7a2000,water:0xffd060},
+ {name:'용의 비늘 병',gc:'L',bb:3,seg:9,ridge:1,glass:0x2a8a5a,op:.7,metal:.8,emi:0x0a3a1a,water:0xc0ff70},
+ {name:'창세의 병',gc:'M',bb:10,round:1,r:.31,sh:.44,glass:0xffffff,op:.75,metal:.95,emi:0x8a6a20,water:0xfff8e0},
+ {name:'레몬 병',gc:'C',r:.27,glass:0xfff38a,op:.4,water:0xffe03a},
+ {name:'포도 병',gc:'C',round:1,r:.28,sh:.5,glass:0xb48aff,op:.45,water:0x7a4ad8},
+ {name:'콜라 병',gc:'C',waist:.8,glass:0x6a3a2a,op:.55,water:0x3a1a10},
+ {name:'우롱차 병',gc:'C',seg:6,r:.27,glass:0xd8a86a,op:.4,water:0xa8682a},
+ {name:'솜사탕 병',gc:'C',round:1,r:.3,sh:.4,glass:0xffc8e8,op:.35,water:0xffa8d8},
+ {name:'바다 병',gc:'C',ridge:1,glass:0x9ae0ff,op:.35,water:0x2a9ae0},
+ {name:'숲 병',gc:'C',nr:.13,glass:0x8ad88a,op:.45,water:0x3a9a4a},
+ {name:'노을 병',gc:'R',waist:.75,glass:0xff9a6a,op:.45,water:0xff5a8a},
+ {name:'구름 병',gc:'R',round:1,r:.3,sh:.46,glass:0xffffff,op:.6,water:0xdfefff},
+ {name:'자수정 병',gc:'R',seg:8,glass:0x9a5ad8,op:.55,metal:.4,water:0xd8a8ff},
+ {name:'청자 병',gc:'R',r:.26,sh:.66,nr:.09,glass:0x7ac8b0,op:.7,metal:.2,water:0xbff0e0},
+ {name:'호박 병',gc:'R',round:1,r:.31,sh:.4,glass:0xff8a2a,op:.6,water:0xffb84a},
+ {name:'유리구슬 병',gc:'R',ridge:1,round:1,r:.29,sh:.44,glass:0x8ad8ff,op:.3,water:0x4aa8ff},
+ {name:'달빛 병',gc:'R',glass:0xd8e0ff,op:.4,emi:0x1a2040,water:0xf0f4ff},
+ {name:'산호 병',gc:'R',seg:7,glass:0xff8a7a,op:.5,water:0xffc0b0},
+ {name:'유령 병',gc:'E',bb:2,round:1,r:.3,sh:.45,glass:0xe8f0ff,op:.18,emi:0x30405a,water:0xa8c8ff},
+ {name:'독 병',gc:'E',bb:2,round:1,r:.31,sh:.38,nr:.08,glass:0x5aff3a,op:.55,emi:0x1a5a00,water:0x9aff2a},
+ {name:'오로라 크리스탈 병',gc:'E',bb:2,seg:6,glass:0x8affd8,op:.35,metal:.7,emi:0x104a5a,water:0xff8af0},
+ {name:'성검 병',gc:'L',bb:3,r:.24,sh:.72,nr:.08,glass:0xdfe8ff,op:.8,metal:.95,emi:0x2a3a6a,water:0x9ad8ff},
+ {name:'시간의 모래 병',gc:'L',bb:3,waist:.45,glass:0xffe0a0,op:.5,metal:.5,emi:0x4a3000,water:0xffc060},
+ {name:'별의 심장 병',gc:'L',bb:3,round:1,r:.31,sh:.44,glass:0x3a2a8a,op:.7,metal:.6,emi:0x4a2aa0,water:0xffe8ff});
 
 const LIGHT_I=27;
 const FTITLES=[[2,'뒤집기 입문'],[3,'거꾸로 서는 법'],[5,'물구나무 장인'],[7,'뚜껑의 지배자'],[10,'뒤집기의 신']];
@@ -861,7 +888,7 @@ function judge(){const th=thOf(fl),kk=Math.round(th/Math.PI),err=th-kk*Math.PI,t
 function addBottle(flip,typ,perfect){if(n>=capN())return 0;n++;tFlip[n]=flip;tType[n]=typ;setCount(n+1);streak++;const pts=0;pv.set(topX(),capY(n),0);burst(pv,0xffffff,20,1.2,.8);return pts}
 const MS=()=>{if(mode==='story'){const G=goal(),o={};if(G>60)Object.assign(o,{30:'구름을 뚫었다'});if(G>120)o[100]='비행기 항로';if(G>180)o[160]='대기권 끝';if(G>230)o[220]='우주';if(G>=100)o[Math.floor(G/2)]='절반!';if(G>20)o[G-10]='10병 남았다';return o}return {30:'구름을 뚫었다',100:'비행기 항로',160:'대기권 끝',200:'우주',300:'300병 돌파',500:'500병!',750:'750병…',999:'탑의 끝'}};
 function commit(){const s=settle;settle=null;holder.visible=false;const n0=n,st0=streak;addBottle(s.flip,s.typ,s.perfect);let pts=st0>0?2:1,nb=1;if(s.bonus==='두 바퀴')nb=10;else if(s.bonus){flipRun++;nb=Math.min(10,flipRun+2);if(mode==='story')gainFlip()}else flipRun=0;score+=pts;
- if(s.met){nb++;setTimeout(()=>{pv.set(topX(),capY(n)+.6,0);popup(pv,'유성 +1','p')},260)}{const bb=SHAPES[PRO.shape].bb||0;if(bb&&!runLight){nb+=bb;setTimeout(()=>{pv.set(topX(),capY(n)+.9,0);popup(pv,(SHAPES[PRO.shape].gc==='M'?'신화':'전설')+' +'+bb+'병','p')},380)}}for(let j=1;j<nb;j++)addBottle(false,0,false);
+ if(s.met){nb++;setTimeout(()=>{pv.set(topX(),capY(n)+.6,0);popup(pv,'유성 +1','p')},260)}{const bb=SHAPES[PRO.shape].bb||0;if(bb&&!runLight){nb+=bb;setTimeout(()=>{pv.set(topX(),capY(n)+.9,0);popup(pv,({M:'신화',L:'전설',E:'영웅'}[SHAPES[PRO.shape].gc]||'')+' +'+bb+'병','p')},380)}}for(let j=1;j<nb;j++)addBottle(false,0,false);
  landSnd(n,s.perfect||!!s.bonus);if(s.bonus)setTimeout(()=>landSnd(n+2,true),170);
  pv.set(topX(),capY(n),0);popup(pv,'+'+pts.toLocaleString());const pp=pv.clone();
  if(s.bonus)setTimeout(()=>popup(pp,'+'+nb+'병 '+s.bonus+(s.bonus==='뚜껑 착지'&&flipRun>1?' '+flipRun+'연속':''),'p'),140);else if(s.perfect)setTimeout(()=>popup(pp,'완벽','p'),120);
@@ -1270,7 +1297,7 @@ decorTick.push(WG);
   ['n','연속 물 채우기','위쪽 물병 3개와 하나로 통일 — 비어 있는 물병에 성공할 때마다 물이 1/10씩 차오르고, 10번 연속이면 그 물병이 가득 차서 다시 올라온다 (최종 행성 보락스에서는 적용되지 않음)'],
   ['n','첫 만남','외계인이 화면 앞으로 다가와 이름을 묻고, 대답에 따라 대화가 이어진다'],
   ['n','유리 조각','물병이 깨질 때마다 유리 조각 1~5개(랜덤) — 오른쪽 위에 쌓이는 화폐'],
-  ['n','물병 뽑기','물병 아이콘 안에서 — 조각 100개로 한 번, 900개로 10번 · 일반·희귀·영웅·전설·신화 — 전설 물병은 세울 때마다 +3병, 신화 물병은 +10병'],
+  ['n','물병 뽑기','물병 아이콘 안에서 — 조각 100개로 한 번, 900개로 10번 · 일반 10종·희귀 10종·영웅 5종·전설 5종·신화 1종 — 세울 때마다 영웅 +2병, 전설 +3병, 신화 +10병'],
   ['n','오파님','보락스 다음 단계 — 유리 조각 5,000개로 해금하는 바퀴 속의 바퀴, 눈과 여섯 날개의 존재 (물병 7,000개)'],
   ['u','0키','바로 마지막 단계로 (치트) · 9키·0키·K키(모든 물병)는 이름이 「어드민」일 때만'],
   ['u','계정 초기화','랭킹 화면 아래에 — 두 번 누르면 모든 기록을 지우고 처음부터'],
@@ -1362,7 +1389,7 @@ addEventListener('keydown',e=>{if(!anyOv())return;e.stopImmediatePropagation();e
 function fillBottles(){const g=document.getElementById('bgrid');let un=0;
  g.innerHTML=SHAPES.map((o,i)=>{const u=isUn(i);if(u)un++;const p=unlProg(i);
   return`<div class="bc${u?'':' lock'}${i===PRO.shape?' sel':''}" data-i="${i}">${bottleSVG(i,!u)}<div>${u?o.name:unlText(i)}<small>${u?(o.sym?'앞뒤 같음':o.lt?'행성 구원':''):(p&&p[1]>1?p[0].toLocaleString()+' / '+p[1].toLocaleString():'')}</small></div>${!u&&p&&p[1]>1?`<div class="pg"><i style="width:${(p[0]/p[1]*100).toFixed(0)}%"></i></div>`:''}</div>`}).join('');
- bov.querySelector('.hd span').textContent=un+' / '+SHAPES.length;
+ bov.querySelector('.hd span').textContent='물병';{const c=document.getElementById('bcount');if(c)c.textContent=un+' / '+SHAPES.length}
  g.querySelectorAll('.bc').forEach(c=>c.addEventListener('click',()=>{const i=+c.dataset.i;if(!isUn(i)){thunk(.15);return}chooseShape(i);g.querySelectorAll('.bc').forEach(x=>x.classList.toggle('sel',+x.dataset.i===PRO.shape))}))}
 document.getElementById('bbtn').addEventListener('click',()=>{document.getElementById('bbtn').classList.remove('dot');fillBottles();openOv(bov)});
 /* cleared-planet snapshots: render each body alone with the live renderer */
@@ -1424,7 +1451,17 @@ const st=document.createElement('style');st.textContent=`
 #shd{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:10px;font:400 15px 'Unbounded',sans-serif;color:#dff6ff;text-shadow:0 2px 0 rgba(0,0,0,.4)}#shd svg{width:18px;height:18px}#shd.bump b{animation:hnb .35s cubic-bezier(.3,1.7,.5,1)}#shd b{display:inline-block;font-weight:400}
 .bc.rC{border-color:rgba(207,214,230,.35)}.bc.rR{border-color:rgba(90,184,255,.6)}.bc.rE{border-color:rgba(199,125,255,.7)}.bc.rL{border-color:rgba(255,179,71,.85);box-shadow:0 0 14px rgba(255,179,71,.2) inset}.bc.rM{border-color:#ff5a8a;box-shadow:0 0 18px rgba(255,90,138,.3) inset}
 .bc .rt{font:600 9px 'Gowun Dodum',sans-serif;letter-spacing:.08em;padding:1px 6px;border-radius:4px;background:rgba(255,255,255,.08)}
-#cpan .top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#cpan{position:relative;border-radius:14px;padding:18px 18px 14px;margin-bottom:22px;overflow:hidden;background:radial-gradient(ellipse at 85% 40%,rgba(255,120,170,.35),transparent 55%),radial-gradient(ellipse at 60% 120%,rgba(255,200,90,.3),transparent 60%),linear-gradient(120deg,#2a1450,#3a1a5a 45%,#5a2050);border:1px solid rgba(255,210,122,.45);box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 10px 30px rgba(0,0,0,.35)}
+#cpan::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 14px);pointer-events:none}
+#cpan .bn{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:118px}
+#cpan .bk{font:400 11px 'Unbounded',sans-serif;letter-spacing:.35em;color:#ffd27a}#cpan h3{margin:4px 0 6px;font:400 34px/1.05 'Black Han Sans',sans-serif;color:#fff;letter-spacing:.02em;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+#cpan p{margin:0;font:13px/1.6 'Gowun Dodum',sans-serif;color:rgba(255,255,255,.75)}
+#cpan .sh{display:flex;align-items:flex-end;gap:2px;margin-right:6px}#cpan .sh div{filter:drop-shadow(0 0 14px rgba(255,210,122,.55))}#cpan .sh svg{width:46px;height:76px}#cpan .sh .s1 svg{width:62px;height:102px}#cpan .sh .s1{filter:drop-shadow(0 0 22px rgba(255,120,170,.8));animation:shf 3s ease-in-out infinite}
+@keyframes shf{50%{transform:translateY(-5px)}}
+#cpan .top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+#cpan #cres{position:relative;margin:12px 0 0;background:rgba(0,0,0,.25)}
+#cpan .rates{position:relative;margin-top:10px}#cpan .rates summary{width:auto;height:auto;display:inline-block;padding:3px 10px;font-size:11px;color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.2)}
+#bov .sec{display:flex;align-items:baseline;gap:10px;margin:0 2px 12px;font:400 18px 'Black Han Sans',sans-serif;color:#fff}#bov .sec b{font:400 12px 'Unbounded',sans-serif;color:rgba(255,255,255,.45)}
 #cpan .bal{display:flex;align-items:center;gap:8px;font:400 22px 'Unbounded',sans-serif;color:#dff6ff}#cpan .bal svg{width:24px;height:24px}
 #cpan .btns{display:flex;gap:10px}#cpan .draw{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;border:1px solid rgba(255,210,122,.6);background:linear-gradient(180deg,rgba(255,210,122,.22),rgba(255,160,60,.12));color:#fff;font:400 15px 'Unbounded',sans-serif;cursor:pointer;transition:transform .15s}
 #cpan .draw:hover{transform:translateY(-2px)}#cpan .draw:disabled{opacity:.35;cursor:default;transform:none}#cpan .draw svg{width:20px;height:20px}#cpan .draw em{font-style:normal;font-size:11px;opacity:.7}
@@ -1446,10 +1483,11 @@ const wv=new THREE.Vector3();
 window.gainShards=function(k,x,y){if(!['play','over'].includes(state))return;PRO.sh+=k;savePro();upd();shd.classList.remove('bump');void shd.offsetWidth;shd.classList.add('bump');wv.set(x,y+.4,0);setTimeout(()=>popup(wv,'+'+k+' 조각','p'),200)};
 // gacha button + panel
 const cov=document.createElement('div');cov.id='cpan';bov.querySelector('.p').insertBefore(cov,bov.querySelector('#bgrid'));
-cov.innerHTML=`<div class="top"><div class="bal">${ICON_S}<b>0</b></div><div class="btns"><button class="draw" data-n="1" data-c="${COST}">${ICON_G}${COST.toLocaleString()}<em>×1</em></button><button class="draw" data-n="10" data-c="${COST*9}">${ICON_G}${(COST*9).toLocaleString()}<em>×10</em></button></div></div>
+{const h=document.createElement('div');h.className='sec';h.innerHTML='<span>내 물병</span><b id="bcount"></b>';bov.querySelector('.p').insertBefore(h,bov.querySelector('#bgrid'))}
+cov.innerHTML=`<div class="bn"><div class="bt"><div class="bk">GACHA</div><h3>물병 뽑기</h3><p>신화 1% · 전설 5% · 영웅 14%<br>세울 때마다 영웅 +2병 · 전설 +3병 · 신화 +10병</p></div><div class="sh">${[SHAPES.findIndex(o=>o.gc==='L'),SHAPES.findIndex(o=>o.gc==='M'),SHAPES.map(o=>o.gc).lastIndexOf('L')].map((i,k)=>`<div class="s${k}">${bottleSVG(i,false)}</div>`).join('')}</div></div><div class="top"><div class="bal">${ICON_S}<b>0</b></div><div class="btns"><button class="draw" data-n="1" data-c="${COST}">${ICON_G}${COST.toLocaleString()}<em>×1</em></button><button class="draw" data-n="10" data-c="${COST*9}">${ICON_G}${(COST*9).toLocaleString()}<em>×10</em></button></div></div>
 <div id="cres"></div>
 <table>${Object.entries(RAR).reverse().map(([k,[nm,col,p,ref]])=>`<tr><td style="color:${col}">● ${nm}</td><td>${SHAPES.filter(o=>o.gc===k).map(o=>o.name+(o.bb?' (+'+o.bb+'병)':'')).join(' · ')}</td><td>${p}% · 중복 +${ref}</td></tr>`).join('')}</table>`;
-{const tb=cov.querySelector('table');tb.remove();const det=document.createElement('details');det.className='rates';det.innerHTML='<summary>'+ICON_G+'</summary>';det.append(tb);bov.querySelector('.p').append(det)}
+{const tb=cov.querySelector('table');tb.remove();const det=document.createElement('details');det.className='rates';det.innerHTML='<summary>확률 보기</summary>';det.append(tb);cov.append(det)}
 const pool=k=>SHAPES.map((o,i)=>o.gc===k?i:-1).filter(i=>i>=0);
 function roll(){let r=Math.random()*100,k='C';for(const [kk,v] of [['M',1],['L',5],['E',14],['R',28],['C',52]]){if(r<v){k=kk;break}r-=v}const p=pool(k);return p[Math.floor(Math.random()*p.length)]}
 const flash=document.createElement('div');flash.id='flash';document.body.append(flash);
